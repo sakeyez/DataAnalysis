@@ -26,6 +26,7 @@ public class DataAnalysis {
         }
 
         // 数据处理
+        List<Double> xValues = new ArrayList<>();
         List<Double> yValues = new ArrayList<>();
         List<double[]> xTransformedValues = new ArrayList<>();
 
@@ -40,7 +41,7 @@ public class DataAnalysis {
             double x = (nds_force + ds_force) / 10000.0;
             double y = -(nds_gap + ds_gap) / 2.0;
 
-
+            xValues.add(x);
             yValues.add(y);
 
 
@@ -79,7 +80,8 @@ public class DataAnalysis {
         System.out.printf("A2 : %.2f%n", coefficients[2]);
         System.out.printf("A3 : %.2f%n", coefficients[3]);
         System.out.printf("A4 : %.2f%n", coefficients[4]);
-        System.out.println("--------------------------------------------------");
+
+        CurvePlotter.showChart(xValues, yValues, coefficients);
     }
 
 
